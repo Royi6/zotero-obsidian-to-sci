@@ -1,0 +1,91 @@
+{
+  "name": "zotero-obsidian-to-sci",
+  "type": "module",
+  "version": "0.8.21",
+  "description": "Zotero 论文阅读与 AI 笔记。通过 Zotero Annotations 与 Obsidian 同步。",
+  "config": {
+    "addonName": "Zotero AI Sidebar · 论文阅读版",
+    "addonID": "zotero-ai-sidebar@local",
+    "addonRef": "zotero-ai-sidebar",
+    "addonInstance": "ZoteroAISidebar",
+    "prefsPrefix": "extensions.zotero-ai-sidebar",
+    "readingVersion": "0.8.21.14"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xuhan-rgb/zotero-ai-sidebar.git"
+  },
+  "author": "qwer",
+  "bugs": {
+    "url": "https://github.com/xuhan-rgb/zotero-ai-sidebar/issues"
+  },
+  "homepage": "https://github.com/xuhan-rgb/zotero-ai-sidebar#readme",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "prepare:web-agent": "npm ci --prefix web-agent --omit=dev --ignore-scripts && node scripts/patch-playwright-firefox.mjs",
+    "prestart": "npm run prepare:web-agent",
+    "start": "zotero-plugin serve",
+    "build": "node build-reading.mjs",
+    "lint:check": "prettier --check . && eslint .",
+    "lint:fix": "prettier --write . && eslint . --fix",
+    "pretest": "npm run prepare:web-agent",
+    "test": "vitest run --maxWorkers=2",
+    "test:zotero": "zotero-plugin test",
+    "test:watch": "vitest",
+    "update-deps": "npm update --save",
+    "typecheck": "tsc --noEmit",
+    "verify:xpi": "node scripts/verify-reading-xpi.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.91.1",
+    "@dagrejs/dagre": "^3.0.0",
+    "fflate": "^0.8.3",
+    "katex": "^0.16.45",
+    "openai": "^6.35.0",
+    "qrcode-generator": "^1.4.4",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zotero-plugin-toolkit": "^5.1.0-beta.13"
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/dagre": "^0.7.54",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitest/ui": "^4.1.5",
+    "@zotero-plugin/eslint-config": "^0.6.7",
+    "chai": "^6.2.1",
+    "esbuild": "^0.28.0",
+    "eslint": "^9.39.2",
+    "happy-dom": "^20.9.0",
+    "mocha": "^11.7.5",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.5",
+    "zotero-plugin-scaffold": "^0.8.2",
+    "zotero-types": "^4.1.0-beta.4"
+  },
+  "prettier": {
+    "printWidth": 80,
+    "tabWidth": 2,
+    "endOfLine": "lf",
+    "overrides": [
+      {
+        "files": [
+          "*.xhtml"
+        ],
+        "options": {
+          "htmlWhitespaceSensitivity": "css"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}

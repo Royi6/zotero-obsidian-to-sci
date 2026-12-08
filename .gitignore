@@ -1,0 +1,35 @@
+# dot files
+.DS_Store
+
+# Claude Code session state
+.claude/
+
+# Node.js
+node_modules
+pnpm-lock.yaml
+yarn.lock
+
+# TSC
+tsconfig.tsbuildinfo
+
+# Scaffold
+.env
+.scaffold
+build
+logs
+
+# Release artifacts
+*.xpi
+
+# Local design mockups / scratch prototypes
+design_*.html
+
+# Playwright MCP temp screenshots & snapshots
+.playwright-mcp/
+
+# Project outputs and machine-local credentials
+dist/
+.env.*
+!.env.example
+*.pem
+*.key
